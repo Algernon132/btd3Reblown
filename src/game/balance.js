@@ -1,0 +1,46 @@
+// Base prices, difficulty multipliers and tower radii in board units.
+const balance = {
+  BEACON_RANGE_FACTOR: 1.2,
+  BEACON_RATE_FACTOR: 0.85,
+  COST_BEACON: 1000,
+  COST_BOMB: 725,
+  COST_BOOMERANG: 515,
+  COST_DART: 250,
+  COST_GLUE: 35,
+  COST_ICE: 425,
+  COST_MONKEYSTORM: 1000,
+  COST_MULT_EASY: 0.85,
+  COST_MULT_HARD: 1.08,
+  COST_MULT_MED: 1.02,
+  COST_PINEAPPLE: 25,
+  COST_SPIKEOPULT: 600,
+  COST_SPIKES: 30,
+  COST_SUPER: 4000,
+  COST_TACK: 360,
+  MAX_LIVES_EASY: 100,
+  MAX_LIVES_HARD: 50,
+  MAX_LIVES_MEDIUM: 75,
+  RANGE_BEACON: 120,
+  RANGE_BOMB: 120,
+  RANGE_BOOMERANG: 130,
+  RANGE_DART: 100,
+  RANGE_ICE: 60,
+  RANGE_SPIKEOPULT: 110,
+  RANGE_SUPER: 140,
+  RANGE_TACK: 70,
+  SELL_RATE: 0.8,
+  STARTING_MONEY: 650,
+};
+
+// Lives lost when a bloon escapes, indexed by rank.
+const leakDamage = [0, 1, 2, 3, 4, 9, 9, 19, 37, 38, 100];
+const towerSprites = {
+  dart: "DartMonkey",
+  tack: "TackTower",
+  boomerang: "BoomerangMonkey",
+  spikeopult: "Spikeopult",
+  bomb: "CannonTower",
+  ice: "IceTower",
+  beacon: "MonkeyBeacon",
+  super: "SuperMonkey",
+};

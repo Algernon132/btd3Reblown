@@ -1,0 +1,106 @@
+{
+  "sprites": [
+    "paths/route-7_2-1.json",
+    "paths/route-7_2-2.json",
+    "paths/route-7_1-1.json",
+    "paths/route-7_1-2.json",
+    "paths/route-8_3-1.json",
+    "paths/route-8_3-2.json",
+    "paths/route-8_2-1.json",
+    "paths/route-8_2-2.json",
+    "paths/route-8_1-1.json",
+    "paths/route-8_1-2.json",
+    "paths/route-6_3-1.json",
+    "paths/route-6_3-2.json",
+    "paths/route-6_2-1.json",
+    "paths/route-6_2-2.json",
+    "paths/route-6_1-1.json",
+    "paths/route-6_1-2.json",
+    "paths/route-5-1.json",
+    "paths/route-5-2.json",
+    "paths/route-4-1.json",
+    "paths/route-4-2.json",
+    "paths/route-3-1.json",
+    "paths/route-3-2.json",
+    "paths/route-2-1.json",
+    "paths/route-2-2.json",
+    "paths/route-1-1.json",
+    "paths/route-1-2.json",
+    "graphics/units-1.json",
+    "graphics/units-2.json",
+    "graphics/tracks-1.json",
+    "graphics/shop-1.json",
+    "graphics/upgrades-1.json",
+    "graphics/interface-1.json"
+  ],
+  "vectors": [
+    "graphics/units-1.txt",
+    "graphics/units-2.txt",
+    "graphics/units-3.txt",
+    "graphics/units-4.txt",
+    "graphics/tracks-1.txt",
+    "graphics/tracks-2.txt",
+    "graphics/tracks-3.txt",
+    "graphics/tracks-4.txt",
+    "graphics/shop-1.txt",
+    "graphics/upgrades-1.txt",
+    "graphics/upgrades-2.txt",
+    "graphics/upgrades-3.txt",
+    "graphics/upgrades-4.txt",
+    "graphics/interface-1.txt"
+  ],
+  "textures": {
+    "texture-540": [
+      "textures/texture-540.png.1",
+      "textures/texture-540.png.2",
+      "textures/texture-540.png.3",
+      "textures/texture-540.png.4"
+    ],
+    "texture-545": [
+      "textures/texture-545.png"
+    ],
+    "texture-551": [
+      "textures/texture-551.png.1",
+      "textures/texture-551.png.2",
+      "textures/texture-551.png.3"
+    ],
+    "texture-615": [
+      "textures/texture-615.png.1",
+      "textures/texture-615.png.2",
+      "textures/texture-615.png.3"
+    ],
+    "texture-623": [
+      "textures/texture-623.png.1",
+      "textures/texture-623.png.2"
+    ],
+    "texture-1018": [
+      "textures/texture-1018.png.1",
+      "textures/texture-1018.png.2"
+    ]
+  },
+  "sounds": {
+    "2": "sounds/2.mp3",
+    "898": "sounds/898.mp3",
+    "3": "sounds/3.mp3",
+    "1133": "sounds/1133.mp3",
+    "7": "sounds/7.mp3",
+    "164": "sounds/164.mp3",
+    "83": "sounds/83.mp3",
+    "87": "sounds/87.mp3",
+    "154": "sounds/154.mp3",
+    "168": "sounds/168.mp3",
+    "1074": "sounds/1074.mp3",
+    "6": "sounds/6.mp3",
+    "160": "sounds/160.mp3",
+    "190": "sounds/190.mp3",
+    "5": "sounds/5.mp3",
+    "1": "sounds/1.mp3",
+    "4": "sounds/4.mp3"
+  },
+  "fonts": [
+    "fonts/lilita.woff2",
+    "fonts/upgrade-bold.woff",
+    "fonts/upgrade.woff"
+  ],
+  "symbols": "symbols.json"
+}
