@@ -184,6 +184,7 @@ async function boot() {
   requestAnimationFrame(render);
 }
 boot().catch((err) => {
-  document.getElementById("loading").textContent = "Could not load the game. Try a current browser.";
+  const loading = document.getElementById("loading");
+  if (loading) loading.textContent = "Could not load the game. " + err.message;
   console.error(err);
 });

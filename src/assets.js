@@ -7,6 +7,13 @@ let art,
 const decoded = {},
   lastSound = {};
 const unpack = (str) => Uint8Array.from(atob(str), (c) => c.charCodeAt(0));
+function parseAsset(path, text) {
+  try {
+    return JSON.parse(text);
+  } catch (cause) {
+    throw new Error("Invalid game data in " + path, { cause });
+  }
+}
 async function readGameFiles() {
   // The optional download embeds these same files in one compressed archive.
   const pack = document.getElementById("pack");
@@ -17,15 +24,17 @@ async function readGameFiles() {
     return new Response(stream).json();
   }
   async function read(path, binary = false) {
-    const response = await fetch("assets/" + path);
-    if (!response.ok) throw Error("Failed to load " + path);
+    const response = await fetch("assets/" + path).catch((cause) => {
+      throw new Error("Download failed for " + path, { cause });
+    });
+    if (!response.ok) throw new Error("HTTP " + response.status + " loading " + path);
     if (!binary) return response.text();
     const bytes = new Uint8Array(await response.arrayBuffer());
     let raw = "";
     for (let i = 0; i < bytes.length; i += 8192) raw += String.fromCharCode(...bytes.subarray(i, i + 8192));
     return btoa(raw);
   }
-  const manifest = JSON.parse(await read("manifest.json"));
+  const manifest = parseAsset("manifest.json", await read("manifest.json"));
   const text = [manifest.symbols, ...manifest.sprites, ...manifest.vectors];
   const binary = [
     ...Object.values(manifest.textures).flat(),
@@ -43,7 +52,7 @@ async function readGameFiles() {
 // Moving bloons share a placement template. Only their matrix changes on most frames.
 function readSprites(manifest, files) {
   const definitions = {};
-  for (const path of manifest.sprites) Object.assign(definitions, JSON.parse(files[path]));
+  for (const path of manifest.sprites) Object.assign(definitions, parseAsset(path, files[path]));
   for (const sprite of Object.values(definitions)) {
     if (!sprite.motion) continue;
     const [id, depth, name, , alpha, ratio, clip] = sprite.placement;
@@ -59,12 +68,13 @@ function readSprites(manifest, files) {
 }
 async function loadAssets() {
   const { manifest, files } = await readGameFiles();
-  symbols = JSON.parse(files[manifest.symbols]);
+  symbols = parseAsset(manifest.symbols, files[manifest.symbols]);
   art = readSprites(manifest, files);
   samples = Object.fromEntries(Object.entries(manifest.sounds).map(([id, path]) => [id, files[path]]));
   for (const path of manifest.vectors) {
     const parts = files[path].split(/<!-- symbol (\d+) -->\n/);
     for (let i = 1; i < parts.length; i += 2) {
+      art[parts[i]].catalog = path;
       art[parts[i]].svg = parts[i + 1]
         .trim()
         .replace(
@@ -73,27 +83,36 @@ async function loadAssets() {
         );
     }
   }
-  const [font, heading, body] = manifest.fonts.map((name) => files[name]);
-  const face = await new FontFace("Lilita", unpack(font)).load();
-  document.fonts.add(face);
-  for (const [bytes, weight] of [
-    [heading, "700"],
-    [body, "400"],
+  const [font, heading, body] = manifest.fonts;
+  for (const [path, family, weight] of [
+    [font, "Lilita", "400"],
+    [heading, "Upgrade", "700"],
+    [body, "Upgrade", "400"],
   ]) {
-    const cardFace = new FontFace("Upgrade", unpack(bytes), { weight });
-    document.fonts.add(await cardFace.load());
+    try {
+      const face = new FontFace(family, unpack(files[path]), { weight });
+      document.fonts.add(await face.load());
+    } catch (cause) {
+      throw new Error("Could not load font " + path, { cause });
+    }
   }
   await Promise.all(
-    Object.values(art).map(async (d) => {
+    Object.entries(art).map(async ([id, d]) => {
       if (!d.svg) return;
       const img = new Image();
       const url = URL.createObjectURL(new Blob([d.svg], { type: "image/svg+xml" }));
-      img.src = url;
-      await img.decode();
-      d.image = img;
-      URL.revokeObjectURL(url);
-      if (d.paths) d.path = new Path2D(d.paths.join(" "));
-      delete d.svg;
+      try {
+        img.src = url;
+        await img.decode();
+        d.image = img;
+        if (d.paths) d.path = new Path2D(d.paths.join(" "));
+        delete d.svg;
+        delete d.catalog;
+      } catch (cause) {
+        throw new Error("Could not decode sprite " + id + " in " + d.catalog, { cause });
+      } finally {
+        URL.revokeObjectURL(url);
+      }
     }),
   );
 }

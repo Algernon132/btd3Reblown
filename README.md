@@ -93,4 +93,6 @@ Run from the repository root.
 - `python3 tests/mobile.py` loads the multi-file site under a simulated repository path. It tests taps, drag placement, upgrades, rotation, combat and returning to the menu. Add `--captures dist/screenshots` to save screenshots.
 - `python3 build.py` followed by `python3 tests/verify_browser.py` checks the offline build, including simulated 60, 120, 144 and 240 Hz refresh rates, 48 upgrade cards and round controls.
 
-Browser tests use Python Playwright and Chromium. The tests serve local files through Playwright and require no running server.
+- `python3 tests/webkit.py` checks the site and offline build in mobile WebKit and simulates a failed sprite decode. Run `python3 build.py` first.
+
+Browser tests use Python Playwright with Chromium and WebKit. They run locally without a separate server.
