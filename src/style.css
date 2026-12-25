@@ -279,3 +279,15 @@ footer #start {
     width: 36px;
   }
 }
+
+.tower-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 4px;
+}
+.tower-header button {
+  min-height: 40px;
+  min-width: 30%;
+  white-space: nowrap;
+}

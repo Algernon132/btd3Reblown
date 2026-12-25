@@ -16,12 +16,12 @@ function star(c, x, y, outer, inner, points, color, edge) {
     c.stroke();
   }
 }
-function drawMonkeyArt(c, type, portrait, rank, twin) {
+function drawPortrait(c, type) {
   const outline = "#39202b",
     fur = "#98512d",
     ear = "#f7a849",
     face = "#ffd187";
-  const tone = extraTowers[type].color;
+
   c.lineJoin = "round";
   c.lineCap = "round";
   function shape(path, color, edge = outline, width = 1.35) {
@@ -34,48 +34,14 @@ function drawMonkeyArt(c, type, portrait, rank, twin) {
       c.stroke(p);
     }
   }
-  if (!portrait) {
-    // Back, curled tail and the item held in front of the monkey.
-    c.lineWidth = 4.7;
-    c.strokeStyle = outline;
-    const tail = new Path2D("M0 8 Q6 21 15 15 Q19 11 14 10");
-    c.stroke(tail);
-    c.lineWidth = 2.6;
-    c.strokeStyle = fur;
-    c.stroke(tail);
-    circle(c, 0, 5, 11, fur, outline, 1.4);
-    rect(c, -9, 3, 18, 10, 3, tone, outline, 1.5);
-    if (type === "sprayer") {
-      rect(c, -14, -10, 9, 24, 4, "#71cb32", outline, 1.6);
-      rect(c, -12, -8, 2, 13, 1, "#eaff91");
-      rect(c, -4, -22, 8, 18, 2, "#367776", outline, 1.5);
-      rect(c, -5, -24, 10, 6, 2, tone, outline, 1.4);
-      circle(c, 0, -24, 2.7, "#76d732");
-    } else if (type === "gatling") {
-      for (const x of twin ? [-6, 6] : [0]) {
-        rect(c, x - 5, -25, 10, 19, 2, "#36465b", "#1c1d30", 1.5);
-        for (const i of [-3, 0, 3]) rect(c, x + i - 0.7, -24, 1.5, 14, 0.4, "#91b1c8");
-        rect(c, x - 6, -21, 12, 4, 1, "#1e344f", outline, 1);
-        rect(c, x - 6, -14, 12, 4, 1, "#48b2c1", outline, 1);
-      }
-    } else if (type === "wizard") {
-      rect(c, 10, -21, 3, 25, 1, "#c28530", outline, 1.2);
-      star(c, 11.5, -20, 6, 3, 5, "#f4c6ff", "#612c98");
-      circle(c, 11.5, -20, 1.7, white);
-    } else {
-      star(c, 0, 0, 20, 13, 12, "#ff9f13", "#ae4213");
-      for (const x of [-12, 12]) circle(c, x, -11, 5, "#fff497", "#d86b0c", 1.4);
-    }
-    for (const x of [-12, 12]) circle(c, x, -4, 4, ear, outline, 1.3);
-  }
-  if (portrait && type === "solar") star(c, 0, 0, 21, 15, 12, "#ffad11", "#ae4213");
+  if (type === "solar") star(c, 0, 0, 21, 15, 12, "#ffad11", "#ae4213");
   for (const s of [-1, 1]) {
     circle(c, 12 * s, 0, 5, fur, outline, 1.4);
     circle(c, 12 * s, 0, 2.8, ear);
   }
   circle(c, 0, 0, 12, fur, outline, 1.6);
   c.save();
-  if (!portrait) c.scale(1, -1);
+
   shape("M0 -4 C-8 -11 -14 1 -8 6 Q0 14 8 6 C14 1 8 -11 0 -4", face, "#723018", 1);
   for (const s of [-1, 1]) {
     circle(c, 4 * s, 0, 1.9, "#211926");
@@ -104,24 +70,117 @@ function drawMonkeyArt(c, type, portrait, rank, twin) {
     star(c, 0, -8, 7, 4.5, 8, "#ffce19", "#b55108");
     circle(c, 0, -8, 3.2, "#fffbd0");
   }
-  if (rank > 0) {
-    for (let i = 0; i < rank; i++)
-      circle(c, (i - (rank - 1) / 2) * 4.4, 10.8, 1.85, "#ffdf44", "#79431b", 0.8);
-  }
   c.restore();
 }
+// Board sprites share the Dart Monkey's 46 × 40 footprint. Layer the two
+// upgrade paths independently so buying them in either order gives the same art.
+function drawEquipment(c, type, left, right) {
+  const dark = "#39202b",
+    gold = "#ffc529",
+    ivory = "#fff9bf";
+  const pair = [-1, 1];
+  function shape(path, color, edge = dark, width = 1.3) {
+    const p = new Path2D(path);
+    c.fillStyle = color;
+    c.fill(p);
+    c.lineWidth = width;
+    c.strokeStyle = edge;
+    c.stroke(p);
+  }
+  function gem(x, y, r, color) {
+    circle(c, x, y, r, color, dark, 1.2);
+    circle(c, x - r * 0.28, y - r * 0.3, r * 0.35, white);
+  }
+  c.lineJoin = "round";
+  c.lineCap = "round";
+  // Shoulder armor and tail.
+  shape("M6 10 Q21 23 22 12 C22 5 14 6 16 11 Q19 9 18 13 Q16 16 9 7Z", "#9b502c");
+  rect(c, -16, -12, 32, 25, 9, extraTowers[type].color, dark, 1.5);
+  if (type === "sprayer") {
+    const acid = ["#98ea26", "#faca23", "#c3ff1c"][left];
+    for (const s of pair) {
+      rect(c, s * 15 - 5, -12, 10, 24, 4, "#22474b", dark, 1.5);
+      rect(c, s * 15 - 4, -9, 8, 17, 3, acid);
+    }
+    // Quick Pump adds a brass manifold. Splatter opens a three-way nozzle.
+    for (const x of right === 2 ? [-11, 0, 11] : [0]) {
+      rect(c, x - 3, -20, 6, 13, 2, "#297982", dark, 1.4);
+      rect(c, x - 5, -21, 10, 5, 1, right ? gold : "#7acd46", dark, 1.4);
+    }
+    if (right) rect(c, -14, -15, 28, 5, 2, "#ef7424", dark);
+  } else if (type === "wizard") {
+    shape("M-20 7L-17 -14L0 -5L19 -13L21 8L0 15Z", ["#542087", "#2748ac", "#d94075"][right]);
+    rect(c, 14, -18, 3, 28, 1, left ? gold : "#b1702f", dark);
+    if (left === 2) shape("M16 -22L8 -13H14L11 -5L23 -16H17L21 -22Z", "#ffed43", "#432071");
+    else star(c, 15, -15, left ? 8 : 6, 3.4, 5, left ? "#4cfaff" : "#f4c6ff", "#512480");
+    if (right === 2) star(c, -15, -12, 7, 3, 6, "#ffcd36", "#69246f");
+  } else if (type === "gatling") {
+    for (const x of right === 2 ? [-6, 6] : [0]) {
+      rect(c, x - 5, -22, 10, 14, 2, "#172b43", dark);
+      for (const dx of [-3, 0, 3])
+        rect(c, x + dx - 1, -21, 2, 10, 1, ["#88b6ce", "#e3effa", "#ff6625"][left]);
+      rect(c, x - 6, -17, 12, 4, 1, left === 2 ? gold : "#3c6b82", dark);
+    }
+    if (right)
+      for (const s of pair) {
+        rect(c, s * 16 - 5, -12, 10, 20, 3, "#234056", dark);
+        for (const y of [-9, -4, 1]) rect(c, s * 16 - 4, y, 8, 3, 1, "#60e6ff");
+      }
+  } else {
+    c.save();
+    c.scale(1.1, 0.94);
+    star(c, 0, 0, 20, 15, 12, ["#ff9412", "#ff5934", "#e92c19"][left], "#a9400b");
+    c.restore();
+    for (const s of pair) {
+      gem(s * 12, -13, 5, right ? "#ffca00" : ivory);
+      if (right === 2) gem(s * 5, -17, 4, ivory);
+    }
+    if (left) star(c, 0, -12, 8, 5, 8, ivory, "#ef6816");
+  }
+  for (const s of pair) {
+    circle(c, 17 * s, 0, 5.3, "#a85631", dark, 1.4);
+    circle(c, 17 * s, 0, 3.1, "#ffc163");
+  }
+  circle(c, 0, 0, 14, "#94502e", dark, 1.5);
+  c.scale(1, -1);
+  shape("M0 -4C-11 -14 -16 5 -8 9Q0 15 8 9C16 5 11 -14 0 -4", "#ffd389", "#683414");
+  for (const s of pair) gem(s * 5, 0, 2, "#24172a");
+  shape("M-3 5Q0 8 3 5Q0 10 -3 5", "#712728");
+  if (type === "sprayer") {
+    rect(c, -14, -6, 28, 11, 4, "#163843", dark);
+    for (const s of pair) gem(6 * s, -1, 5, ["#56e5e4", "#ffc52b", "#b1ff00"][left]);
+    if (left === 2) {
+      shape("M-8 5L0 2L8 5L6 11L0 13L-6 11Z", "#284354");
+      for (const s of pair) rect(c, s * 7 - 3, 5, 6, 6, 2, "#bdff23", dark);
+    }
+  } else if (type === "wizard") {
+    shape("M-13 -6Q-8 -19 9 -18L5 -14L13 -6Z", ["#8033cf", "#0867bd", "#202665"][left]);
+    rect(c, -16, -8, 32, 5, 2, ["#bf85ff", "#63edff", "#ffbd29"][right], dark);
+    star(c, 0, -11, 6, 3, left === 2 ? 8 : 5, left ? "#7fffff" : gold, "#54227a");
+    if (right) gem(-7, 0, 4, right === 2 ? "#ff8330" : "#87ecff");
+  } else if (type === "gatling") {
+    shape("M-15 -3C-16 -20 16 -20 15 -3L10 -1Q0 -5 -10 -1Z", ["#265a87", "#335676", "#af3024"][left]);
+    for (const s of pair) rect(c, 14 * s - 3, -6, 6, 12, 2, right ? "#24b9de" : "#162842", dark);
+    rect(c, -3, -14, 6, 9, 1, left === 2 ? gold : "#54e4ff");
+    if (left) shape("M-12 -4H12L10 3L3 4L0 1L-3 4L-10 3Z", left === 2 ? "#ffab28" : "#4ee9f6");
+  } else {
+    shape("M-15 -5L-12 -14L-6 -9L0 -17L6 -9L12 -14L15 -5Q0 -1 -15 -5", left ? gold : "#0c8586");
+    star(c, 0, -9, 7, 4, 8, left === 2 ? "#ff5d22" : gold, "#a74d07");
+    gem(0, -9, 3, left === 2 ? "#ffed00" : ivory);
+    if (left === 2) for (const s of pair) gem(s * 5, 0, 2.8, gold);
+  }
+}
 function drawExtraMonkey(c, type, x, y, angle, size, tower = null, recoil = 0, portrait = false) {
-  const rank = tower
-    ? Number(tower.upgrade1) + Number(tower.upgrade2) + Number(tower.upgrade3) + Number(tower.upgrade4)
-    : 0;
-  const twin = type === "gatling" && !!tower?.upgrade4;
-  const key = type + "/" + portrait + "/" + rank + "/" + twin;
+  const left = tower?.upgrade2 ? 2 : tower?.upgrade1 ? 1 : 0;
+  const right = tower?.upgrade4 ? 2 : tower?.upgrade3 ? 1 : 0;
+  const key = [type, portrait, left, right].join("/");
   if (!extraImages.has(key))
     extraImages.set(
       key,
       surface(56, 56, 4, (p) => {
         p.translate(28, 28);
-        drawMonkeyArt(p, type, portrait, rank, twin);
+        if (portrait) drawPortrait(p, type);
+        else drawEquipment(p, type, left, right);
       }),
     );
   c.save();
@@ -131,7 +190,7 @@ function drawExtraMonkey(c, type, x, y, angle, size, tower = null, recoil = 0, p
   c.translate(0, recoil * 2.5);
   c.drawImage(extraImages.get(key), -28, -28, 56, 56);
   if (!portrait && type === "gatling" && recoil > 0.5)
-    for (const x of twin ? [-6, 6] : [0]) star(c, x, -26, 6 * recoil, 2, 6, "#fff16b", "#ff8615");
+    for (const x of right === 2 ? [-6, 6] : [0]) star(c, x, -23, 6 * recoil, 2, 6, "#fff16b", "#ff8615");
   c.restore();
 }
 function extraBadge(c, type, x, y, r) {

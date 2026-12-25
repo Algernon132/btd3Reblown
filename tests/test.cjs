@@ -58,8 +58,7 @@ for(const type of ['dart','boomerang','spikeopult','bomb','super',...extraKeys])
  const pick=()=>t.spec?t.targets(1)[0]:t.GetTarget();
  assert.equal(pick(),first);
  t.cycleTarget();
- if(type==='gatling')assert.ok(t.aiming);
- else assert.equal(pick(),last);
+ assert.equal(pick(),last);
  t.cycleTarget();
  assert.equal(t.AImode,'strongest');
  assert.equal(pick(),leading);
@@ -73,7 +72,7 @@ for(const type of ['dart','boomerang','spikeopult','bomb','super',...extraKeys])
  for(const k of [0,0,1,1])g.buyUpgrade(k);
  assert.equal(t.AImode,'strongest');
  t.cycleTarget();
- if(type==='gatling'){assert.equal(pick(),last);t.cycleTarget();}
+
  assert.equal(pick(),first);
 }
 console.log('Strongest priority passed range, immunity, tie and cycling checks on all nine targeted towers.');

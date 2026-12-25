@@ -45,6 +45,22 @@ with sync_playwright() as pw:
     assert not errors, errors
     assert all(r['ticks']==40 and r['spawned']==2 and r['first']==20 for r in result)
     assert all(a['distinctX']<b['distinctX'] for a,b in zip(result,result[1:]))
+    # Each tower has nine combinations, including the base and mixed tiers.
+    variants = page.evaluate("""()=>{
+      const results=[];
+      for(const type of extraKeys){
+        const images=new Set();
+        for(let left=0;left<=2;left++)for(let right=0;right<=2;right++){
+          const tower={upgrade1:left>=1,upgrade2:left===2,upgrade3:right>=1,upgrade4:right===2};
+          const sprite=surface(64,64,2,c=>drawExtraMonkey(c,type,32,32,0,1,tower));
+          images.add(sprite.toDataURL());
+        }
+        results.push(images.size);
+      }
+      return results;
+    }""")
+    assert variants == [9,9,9,9], variants
+    print("All 36 experimental tower variants are distinct within their upgrade paths.")
     # Step the actual game clock with fixed browser timestamps.
     page.evaluate("""()=>{
         window.requestAnimationFrame=fn=>{window.sendFrame=fn;return 1};
@@ -168,15 +184,15 @@ with sync_playwright() as pw:
         click(x,y)
         assert page.evaluate("game.currentTower?.type")==kind
         click(525,387)
-        assert page.evaluate("game.currentTower.AImode")==('aim' if kind=='gatling' else 'last')
+        assert page.evaluate("game.currentTower.AImode")=='last'
         click(525,387)
         assert page.evaluate("game.currentTower.AImode==='strongest'")
         for cy in (246,330,246,330):
             click(542,cy)
         assert page.evaluate("game.upgrades.every(u=>u.maxed)")
     click(53,208)
-    for mode in ('last','first','aim'):
-        click(525,387)
+    for mode in ('aim','strongest','aim'):
+        click(596,196)
         assert page.evaluate("game.currentTower.AImode")==mode
     page.mouse.move(200,180)
     press('Space')

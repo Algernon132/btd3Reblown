@@ -178,9 +178,8 @@ class Tower extends Sprite {
     }
   }
   cycleTarget() {
-    // Keep the Gatling Gunner's existing one-click switch to pointer control.
-    const modes =
-      this.type === "gatling" ? ["first", "aim", "strongest", "last"] : ["first", "last", "strongest"];
+    if (this.aiming) return this.toggleCursor();
+    const modes = ["first", "last", "strongest"];
     this.AImode = modes[(modes.indexOf(this.AImode) + 1) % modes.length];
   }
   targetScore(b) {

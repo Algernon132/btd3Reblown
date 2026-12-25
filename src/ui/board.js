@@ -84,6 +84,20 @@ function playScreen(alpha, now) {
   g.bloonholder.draw(ctx, alpha);
   if (g.experimental) drawExtraEffects(ctx, g, alpha);
   g.towerholder.draw(ctx, alpha);
+  if (g.currentTool === "none" && g.towerlist.some((t) => t.aiming)) {
+    ctx.save();
+    ctx.translate(g.aim.x, g.aim.y);
+    for (const [color, width] of [
+      ["#14274e", 3.5],
+      ["#fff964", 1.5],
+    ]) {
+      circle(ctx, 0, 0, 9, "transparent", color, width);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.stroke(new Path2D("M-14 0H-5 M5 0H14 M0 -14V-5 M0 5V14"));
+    }
+    ctx.restore();
+  }
   if (g.monkeystorm.playing) g.monkeystorm.draw(ctx, alpha);
   rect(ctx, 6, 6, 130, 21, 7, "#05244baf");
   label(

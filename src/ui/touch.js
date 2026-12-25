@@ -174,7 +174,14 @@ function paintPlacement(g) {
   panel.append(row);
 }
 function paintTower(g, t) {
-  panel.append(textNode("h2", ""));
+  const title = textNode("div", "", "tower-header");
+  title.append(textNode("h2", ""));
+  if (t.type === "gatling") {
+    const aim = action(cursorLabel(t), () => t.toggleCursor());
+    aim.setAttribute("aria-pressed", t.aiming);
+    title.append(aim);
+  }
+  panel.append(title);
   const cards = textNode("div", "", "cards");
   g.upgrades.forEach((u, i) => {
     const card = action("", () => g.buyUpgrade(i));
@@ -251,7 +258,7 @@ function updateDock() {
     else if (g.currentTool !== "none") paintPlacement(g);
     else paintTouchShop(g);
   }
-  if (t) setLabel(panel.firstChild, t.towerName + " · " + t.popcount + " pops");
+  if (t) setLabel(panel.querySelector("h2"), t.towerName + " · " + t.popcount + " pops");
   else if (g.currentTool !== "none") {
     const ready = mouse.x > 0 && mouse.x < 480 && mouse.y > 0 && mouse.y < 480;
     const valid = ready && g.canPlace(mouse.x, mouse.y);

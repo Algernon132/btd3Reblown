@@ -130,6 +130,14 @@ class ExperimentalTower extends Tower {
     }
     return list.map((entry) => entry.b);
   }
+  toggleCursor() {
+    if (this.type !== "gatling") return;
+    if (this.aiming) this.AImode = this.autoPriority;
+    else {
+      this.autoPriority = this.AImode;
+      this.AImode = "aim";
+    }
+  }
   get aiming() {
     return this.type === "gatling" && this.AImode === "aim";
   }
@@ -181,7 +189,10 @@ class ExperimentalTower extends Tower {
     const delta = current - prev;
     const angle = prev + Math.atan2(Math.sin(delta), Math.cos(delta)) * mix;
     const recoil = Math.max(0, 1 - (this.game.ticks - this.lastFired + mix) / 4);
-    drawExtraMonkey(c, this.type, this.x, this.y, angle, 1, this, recoil);
+    // Track input even between shots and before the round starts.
+    const aim = this.game.aim;
+    const facing = this.aiming ? Math.atan2(aim.y - this.y, aim.x - this.x) + Math.PI / 2 : angle;
+    drawExtraMonkey(c, this.type, this.x, this.y, facing, 1, this, recoil);
   }
 }
 

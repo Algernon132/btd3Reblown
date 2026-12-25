@@ -161,8 +161,11 @@ function paintShop() {
     wrap(info.towerinfo_txt.text, 496, 244, 128, 11.3, 12.7, ink, 10);
     if (tool !== "none") button(497, 372, 126, 22, "Cancel", () => g.DeselectCurrent(), "red", 14);
   } else if (t) {
-    label(ctx, t.towerName, 560, 191, 14, navy, "center", 132);
-    label(ctx, "Pops  " + t.popcount, 560, 203, 10, "#307598");
+    const gunner = t.type === "gatling";
+    label(ctx, t.towerName, gunner ? 528 : 560, 191, gunner ? 11 : 14, navy, "center", gunner ? 76 : 132);
+    if (gunner)
+      button(569, 185, 60, 20, cursorLabel(t), () => t.toggleCursor(), t.aiming ? "green" : "blue", 11);
+    label(ctx, "Pops  " + t.popcount, gunner ? 528 : 560, 203, 10, "#307598");
     for (let i = 0; i < 2; i++) {
       const u = g.upgrades[i];
       const { w, h } = cardSize(u);
@@ -280,7 +283,10 @@ function hasTargetControl(t) {
 }
 function targetLabel(t) {
   if (t.AImode === "strongest") return "Strongest";
-  if (t.aiming) return "Aim: Cursor";
-  if (t.type === "gatling" && t.AImode === "first") return "Aim: Auto";
+  if (t.aiming) return "Auto aim";
   return t.AImode === "first" ? "Target First" : "Target Last";
+}
+
+function cursorLabel(t) {
+  return t.aiming ? "Cursor ON" : "Cursor OFF";
 }

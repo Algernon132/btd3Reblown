@@ -49,7 +49,7 @@ Turn on **Experimental towers** below the tracks or difficulties before starting
 | --- | --- | ---: | --- |
 | Q | Glue Gunner | $425 | Slows bloons. Acid Glue adds damage and Splatter coats groups. Blimps resist glue. |
 | W | Wizard | $750 | Magic jumps between targets, including lead and frozen bloons. Upgrade chain length, range and casting speed. |
-| E | Gatling Gunner | $1,250 | Fires a stream of darts. Select the tower and click **Aim: Auto** to steer with the pointer anywhere on the field. Click again to cycle through **Strongest**, **Last**, then **Auto** (first bloon). Upgrade piercing, rate of fire and the number of barrels. |
+| E | Gatling Gunner | $1,250 | Fires a stream of darts. Select the tower and tap **Cursor OFF** to enable manual aim. Move the mouse or drag the crosshair on the field. Tap **Cursor ON** to restore the previous automatic priority. Upgrade piercing, rate of fire and the number of barrels. |
 | R | Sun Monkey | $4,000 | An original tower with two seeking rays. Buy splash damage, armor damage, longer range and four rays. It upgrades through purchases without hero levels. |
 
 Base prices scale with difficulty and round to the nearest $5. Sun Monkey costs $12,400 with both paths fully upgraded before difficulty scaling. The new tower artwork, stats and upgrade paths were designed for this port. Balance is experimental.
